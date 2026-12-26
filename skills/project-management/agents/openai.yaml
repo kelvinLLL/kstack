@@ -1,0 +1,6 @@
+interface:
+  display_name: "Project Management"
+  short_description: "功能建目录，专业分任务，进度只记一处"
+  default_prompt: "Use $project-management as the management paradigm for this project."
+policy:
+  allow_implicit_invocation: false
