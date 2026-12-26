@@ -1,29 +1,49 @@
-# kstack
+# APL Stack
 
-自制的轻技能，一个技能一个文件夹，放在 `skills/` 下。
+APL Stack 是 [AI-Pilot-Lab](https://github.com/AI-Pilot-Lab) 的自制轻技能库。每个技能写清团队在实际项目中反复使用的一种做法或判断。
+
+## 目录约定
+
+技能路径统一为 `<专业领域>/<skill-name>/SKILL.md`。
+
+```text
+项目管理/
+└── project-management/
+    ├── SKILL.md
+    └── agents/openai.yaml
+```
+
+- 第一层用中文专业名。新领域有了第一个技能再建目录，例如 `前端设计/`、`视频制作/`。
+- 第二层是可独立安装的技能。目录名用小写英文，单词之间用连字符，与 `SKILL.md` 中的 `name` 一致，全仓唯一。
+- 跨领域技能按主要用途归到一处。其他领域可以在下方索引中链接到它。
+- 每个技能只需一份 `SKILL.md`。有工具专属配置时，随技能放在同一目录内。
 
 ## 收录标准
 
-三条都满足才收：
+收录前先问一句，模型更强以后，我们还会特意要求它这样做吗？
 
-- **自制。** 不导入外部技能，也不放外部技能的副本。
-- **轻。** 以一份 `SKILL.md` 为主，讲清一种做法或判断，不带重流程和工具链。
-- **不随模型变强而过时。** 它补的是模型无从得知的东西，比如个人的规矩、取舍和提问方式，而不是模型暂时做不好的事。
+APL Stack 收录设计取舍、团队约定和提问方式。比如“进度只记一处”是团队的选择，模型再强也需要知道这条约定。
 
-参照是 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 里的 `reframe`：十几行，换再强的模型也用得上。
+写法参考 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 的 `reframe`，用短指令说清做法。不导入或复制外部技能，不引入重流程和工具链。
 
-## 技能
+## 技能索引
 
-| 技能 | 做什么 | 触发 |
-| --- | --- | --- |
-| [project-management](skills/project-management/SKILL.md) | 功能建目录，专业分任务，进度只记一处 | 手动 `/project-management` |
+| 专业领域 | 技能 | 做什么 | 手动触发 |
+| --- | --- | --- | --- |
+| 项目管理 | [project-management](项目管理/project-management/SKILL.md) | 功能建目录，专业分任务，进度只记一处 | Codex `$project-management`、Claude Code `/project-management` |
 
 ## 安装
 
-把技能文件夹链接到 agent 的技能目录，仓库里改了立即生效：
+在仓库根目录运行对应的命令，链接单个技能目录。以 `project-management` 为例。
 
 ```bash
-ln -s "$PWD/skills/project-management" ~/.claude/skills/project-management
+# Codex
+mkdir -p ~/.agents/skills
+ln -s "$PWD/项目管理/project-management" ~/.agents/skills/project-management
+
+# Claude Code
+mkdir -p ~/.claude/skills
+ln -s "$PWD/项目管理/project-management" ~/.claude/skills/project-management
 ```
 
-Codex 等读取 `~/.agents/skills` 的工具，把目标目录换成它即可。
+如果已有同名链接，先用 `readlink` 检查目标。技能移动后，更新指向旧路径的链接。
