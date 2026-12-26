@@ -10,13 +10,15 @@ APL Stack 是 [AI-Pilot-Lab](https://github.com/AI-Pilot-Lab) 的自制轻技能
 项目管理/
 └── project-management/
     ├── SKILL.md
-    └── agents/openai.yaml
+    ├── agents/openai.yaml
+    ├── assets/design/      复制进项目的模板和检查脚本
+    └── tests/
 ```
 
 - 第一层用中文专业名。新领域有了第一个技能再建目录，例如 `前端设计/`、`视频制作/`。
 - 第二层是可独立安装的技能。目录名用小写英文，单词之间用连字符，与 `SKILL.md` 中的 `name` 一致，全仓唯一。
 - 跨领域技能按主要用途归到一处。其他领域可以在下方索引中链接到它。
-- 每个技能只需一份 `SKILL.md`。有工具专属配置时，随技能放在同一目录内。
+- 每个技能至少有一份 `SKILL.md`。工具专属配置、脚本和测试随技能放在同一目录内。
 
 ## 收录标准
 
@@ -24,13 +26,15 @@ APL Stack 是 [AI-Pilot-Lab](https://github.com/AI-Pilot-Lab) 的自制轻技能
 
 APL Stack 收录设计取舍、团队约定和提问方式。比如“进度只记一处”是团队的选择，模型再强也需要知道这条约定。
 
-写法参考 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 的 `reframe`，用短指令说清做法。不导入或复制外部技能，不引入重流程和工具链。
+写法参考 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 的 `reframe`，用短指令说清做法。不导入或复制外部技能，不引入重流程。
+
+机器能判断或生成的交给脚本，正文只写需要取舍的部分。脚本保持单文件、无第三方依赖，报错写明怎么改。
 
 ## 技能索引
 
 | 专业领域 | 技能 | 做什么 | 手动触发 |
 | --- | --- | --- | --- |
-| 项目管理 | [project-management](项目管理/project-management/SKILL.md) | 功能建目录，专业分任务，进度只记一处 | Codex `$project-management`、Claude Code `/project-management` |
+| 项目管理 | [project-management](项目管理/project-management/SKILL.md) | 功能建目录，专业分任务，进度只记一处，脚本检查并生成总表 | Codex `$project-management`、Claude Code `/project-management` |
 
 ## 安装
 
